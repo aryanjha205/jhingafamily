@@ -1,0 +1,17 @@
+{
+  "name": "Jhinga Family - Match 3",
+  "short_name": "Jhinga Family",
+  "description": "Jhinga Family - a fun prawn-themed match-3 puzzle game.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a1628",
+  "theme_color": "#00c9b1",
+  "icons": [
+    {
+      "src": "favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

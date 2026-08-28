@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Jhinga Family - Match 3</title>
+    <meta name="description" content="Jhinga Family - a fun prawn-themed match-3 puzzle game with premium aesthetics.">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="favicon.png">
+    <meta name="theme-color" content="#00c9b1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="overlay"></div>
+    
+    <!-- Start Screen -->
+    <div id="start-screen" class="modal-overlay">
+        <div class="modal-content">
+            <h1 class="logo big">JHINGA <span>FAMILY</span></h1>
+            <p class="subtitle">Match the prawns, rule the sea!</p>
+            <p class="high-score-text">Best: <span id="start-high-score">0</span></p>
+            <button id="start-button" class="btn-primary">START GAME</button>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="game-over-screen" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2>SHUKRIYA! 🦐</h2>
+            <p class="final-score-wrap">Score: <span id="final-score">0</span></p>
+            <p class="best-score-wrap">Best: <span id="end-high-score">0</span></p>
+            <button id="restart-button" class="btn-primary">PLAY AGAIN</button>
+        </div>
+    </div>
+
+    <main class="game-container hidden">
+        <header class="game-header">
+            <h1 class="logo">JHINGA <span>FAMILY</span></h1>
+            <div class="stats">
+                <div class="stat-box">
+                    <span class="label">MOVES</span>
+                    <span id="moves">20</span>
+                </div>
+                <div class="stat-box">
+                    <span class="label">SCORE</span>
+                    <span id="score">0</span>
+                </div>
+            </div>
+        </header>
+        
+        <div class="board-wrapper">
+            <div class="grid"></div>
+        </div>
+        
+        <footer class="game-footer">
+            <p>Level 1: Deep Sea Rush 🦐</p>
+        </footer>
+    </main>
+
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js');
+            });
+        }
+    </script>
+    <script src="app.js" defer></script>
+</body>
+</html>
